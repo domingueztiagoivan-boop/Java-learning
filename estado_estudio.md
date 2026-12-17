@@ -1,6 +1,6 @@
 # ESTADO DE ESTUDIO JAVA (pegar al inicio de cada sesión nueva)
 
-Última actualización: 21/11/2026, fin de sesión 8 (FASE 1 CERRADA: epicentro-fase1 terminado; sigue Fase 2)
+Última actualización: 17/12/2026, fin de sesión 9 (Fase 2 empezada: Bloque 2 en curso)
 
 ## Cómo se usa
 - Abrí una conversación nueva cada día y pegá este archivo completo.
@@ -38,15 +38,16 @@
   propia por versión (ver sección Proyecto final, "Método por fases").
 
 ## Posición actual
-- Fase 0: CERRADA. Git en uso (repo con .gitignore y README, rama main).
-  JDK del alumno: OpenJDK 25 (LTS vigente).
-- Fase 1: CERRADA el 21/11/2026. Temas 1.1 a 1.6 cerrados en proyectos
-  chicos (practicaFinalV2, INCAANivel2) y aplicados en EpicentroGourmet:
-  epicentro-fase1/EpicentroGourmet (trabajo del 19 al 21/11/2026), con
-  CAMBIOS.MD final. El alumno decidió NO hacer el bug de
-  Vector.traerElMenor (20/11/2026): queda como no aplicado en el plan.
-- Lo que sigue: Fase 2 (Interfaces, Bloque 2). Al terminar la Fase 2 se
-  crea epicentro-fase2 como copia de epicentro-fase1.
+- Fase 0 y Fase 1: CERRADAS (Fase 1 el 21/11/2026, epicentro-fase1).
+- Fase 2, Bloque 2 (Interfaces): EN CURSO, en
+  Nuevas herramientas/Interfaces/practicaFinalV2 (abrir solo esa carpeta en
+  VS Code; junto a la copia de Map da "already defined").
+- Hecho el 17/12: interfaz CalculadorCosto (calcularCosto(BigDecimal km));
+  Repartidor (abstracta) la implementa; Moto y CIclista escriben el método;
+  Dron agregado como tercer tipo (precio por km + costo fijo, setScale).
+  Salidas vistas: MOT222 25 km = 3800.00. Las últimas correcciones de Dron
+  se dan por buenas por palabra del alumno (Claude no vio el código final ni
+  la salida). Commit: pendiente de confirmar.
 
 ## Checklist Fase 1
 - [x] 1.1 equals(Object) + hashCode en practicaFinalV2
@@ -412,6 +413,11 @@ Lecciones del cierre de epicentro-fase1 (21/11/2026)  [aprendido]
   - Los numeros sueltos en una salida de test pueden ser \n del propio
     test; confirmarlo antes de "arreglar".
 
+Bloque 2, interfaces  [en curso]
+  - Interfaz para el comportamiento que cambia según el tipo (cálculo de
+    costos): la clase abstracta la implementa y cada hija escribe el método.
+  - Llamar al método por el tipo padre (polimorfismo), sin instanceof.
+
 Más adelante  [por aprender]
   - Streams y Optional en todos los reportes.
   - Reportes con orden definido (HashMap no ordena): LinkedHashMap,
@@ -563,21 +569,14 @@ fase, `git tag fase1-cerrada` marca el commit exacto.
   el tiempo y el canon no.
 
 ## Siguiente paso concreto
-1. CIERRE DE LA FASE 1 en Git (el alumno): commit de epicentro-fase1 con
-   CAMBIOS.MD, y opcional `git tag fase1-cerrada`. Las carpetas alcanzan; el
-   tag es complementario. No se edita mas epicentro-fase1.
-2. FASE 2 / Bloque 2 (Interfaces): empezar en practicaFinalV2 con una
-   interfaz tipo CalculadorCosto en Repartidor (Moto y CIclista como
-   implementaciones; sumar una tercera, ej. Dron, sin tocar el Sistema).
-   Orden de la Fase 2 en plan_estudio_java.md (Bloques 2 a 13).
-3. Al terminar la Fase 2: crear epicentro-fase2 como COPIA de
-   epicentro-fase1 y aplicar lo nuevo (interfaces, Comparator, genericos,
-   streams, JUnit...). Comparar con los valores de referencia de CAMBIOS.MD.
-   Arrastrar los opcionales de la Fase 1 (metodo abstracto con TipoUnidad,
-   especialidadCulinaria enum, orden de los reportes).
-4. Al arrancar la sesion 9: si el alumno quiere, una sola pregunta de
-   repaso de Fase 1 (por que se borra el if pero no la llamada a traerX).
-   Respetar el RITMO de las Notas para Claude: sin interrogatorio.
+1. Confirmar el commit del 17/12.
+2. Pedir el método de repartidores eficientes de Sistema y reemplazar los
+   instanceof con una segunda interfaz de un solo método (el alumno decide
+   qué devuelve y qué datos recibe). Ver qué pasa con Dron.
+3. Resto del Bloque 2: métodos default y static, programar contra la
+   interfaz, explicar cuándo interfaz y cuándo clase abstracta.
+4. Después: Bloque 3 (Colecciones y ordenamiento).
+5. epicentro-fase2 se crea recién al terminar TODA la Fase 2.
 
 ## Notas para Claude
 - No dar la solución directa: primero pistas. Pedir que explique con sus
@@ -717,3 +716,7 @@ fase, `git tag fase1-cerrada` marca el commit exacto.
   Queda en opcionales: metodo abstracto TipoUnidad, especialidadCulinaria
   enum, etiquetas del test, orden de reportes. Proxima sesion: Fase 2 /
   Bloque 2 (Interfaces).
+- S9 (17/12/2026): vuelta tras los finales. Arranca Bloque 2. CalculadorCosto
+  implementada en Repartidor y clase Dron nueva. Resolvió que la abstracta
+  puede poner implements sin escribir el método. En Dron repitió descuidos de
+  la Fase 1 (setScale, validaciones, setters públicos).

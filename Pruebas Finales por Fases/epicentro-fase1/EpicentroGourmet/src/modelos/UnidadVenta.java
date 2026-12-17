@@ -110,7 +110,7 @@ public abstract class UnidadVenta {
 		}
 		
 		public Personal traerPersonalUnidadVenta(long dni) {
-			
+	
 			Personal resultado = null;
 			int i = 0;
 			

@@ -2,7 +2,7 @@
 
 Armado el 12/11/2026 a partir de la revisión de tus 20 proyectos de
 Orientación a Objetos 1 (unas 7.700 líneas de código).
-Última actualización: 21/11/2026 (Fase 1 CERRADA; sigue la Fase 2).
+Última actualización: 17/12/2026 (Fase 2, Bloque 2 en curso).
 
 Este archivo es texto plano (Markdown). Lo podés abrir con cualquier editor,
 leer en la terminal con `less plan_estudio_java.md`, o abrirlo en VS Code y
@@ -779,6 +779,16 @@ ESTADO: FASE 1 CERRADA.
   opcional, git tag fase1-cerrada.
 - Proxima sesion: FASE 2 / Bloque 2 (Interfaces), empezando por una
   interfaz tipo CalculadorCosto en practicaFinalV2.
+
+### Sesion del 17/12/2026: Bloque 2 (Interfaces), primera parte
+ESTADO: BLOQUE 2 EN CURSO.
+- Interfaz CalculadorCosto implementada en Repartidor; Moto, CIclista y Dron
+  (nuevo) escriben calcularCosto. Test1: MOT222 25 km = 3800.00.
+- Aprendido: sintaxis de interface e implements, polimorfismo por el tipo
+  padre.
+- Proyecto final suma: interfaz para el calculo que cambia segun el tipo.
+- Sigue: segunda interfaz para eficientes (sin instanceof), default/static,
+  programar contra la interfaz.
 
 ### Sesiones anteriores (resumen)
 - 13/11/2026: plan armado; 1.1 (equals/hashCode) y 1.2 (enums) completos.
