@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 import java.util.Objects;
 
 public class Dron extends Repartidor{
-    Final boolean esAutonomo;
+    final boolean esAutonomo;
     private BigDecimal precioPorKm;
     private BigDecimal costoFijoSeguro;
 
@@ -34,10 +34,6 @@ public class Dron extends Repartidor{
         return esAutonomo;
     }
 
-    public void setEsAutonomo(boolean esAutonomo) {
-        this.esAutonomo = esAutonomo;
-    }
-
     public BigDecimal getCostoFijoSeguro() {
         return costoFijoSeguro;
     }
@@ -59,4 +55,9 @@ public class Dron extends Repartidor{
         return total.setScale(2, RoundingMode.HALF_UP);
     }
 
+
+    @Override
+    public boolean esEficiente(){
+        return (this.costoFijoSeguro.compareTo(new BigDecimal("700")) < 0 && this.precioPorKm.compareTo(new BigDecimal("100")) <= 0);
+    }
 }

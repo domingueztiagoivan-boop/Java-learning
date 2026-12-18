@@ -164,6 +164,23 @@ public class Test1 {
 			System.out.println("Exception capturada: " + e.getMessage());
 		}
 
+		System.out.println("\n14) Es eficiente? ---");
+
+		try{
+			Repartidor repartidor = sistema.traerRepartidor("DRN111");
+			Repartidor repartidor2 = sistema.traerRepartidor("CIC456");
+			Repartidor repartidor3 = sistema.traerRepartidor("MOT222");
+			boolean esEficiente = repartidor.esEficiente();
+			boolean esEficiente2 = repartidor2.esEficiente();
+			boolean esEficiente3 = repartidor3.esEficiente();
+
+			System.out.println("¿El repartidor " + repartidor.getPatenteIdentificador() + " es eficiente? " + esEficiente);
+			System.out.println("¿El repartidor " + repartidor2.getPatenteIdentificador() + " es eficiente? " + esEficiente2);
+			System.out.println("¿El repartidor " + repartidor3.getPatenteIdentificador() + " es eficiente? " + esEficiente3);
+
+		} catch (ExceptionSinRegistrar e) {
+			System.out.println("Exception capturada: " + e.getMessage());
+		}
 	}
 	/// MAPS NO ORIDENA LA LISTAS.
 }

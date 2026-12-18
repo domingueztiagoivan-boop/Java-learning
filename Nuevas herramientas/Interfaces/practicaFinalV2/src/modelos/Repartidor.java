@@ -3,7 +3,7 @@ package modelos;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-public abstract class Repartidor implements CalculadorCosto {
+public abstract class Repartidor implements CalculadorCosto, EsEficiente {
 	protected final int id;
 	protected final String patenteIdentificador;
 	protected int capacidadPedidosMax;

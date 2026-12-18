@@ -154,18 +154,10 @@ public class Sistema {
 		List<Repartidor> resultado = new ArrayList<Repartidor>();
 		
 		for (Repartidor r: repartidoresMap.values()) {
-			if (r instanceof Moto) {
-				Moto m = (Moto) r;
-				if (m.getPrecioPorKm().compareTo(new BigDecimal("100")) <= 0) {
-					resultado.add(r);
-				}
-			} else if (r instanceof CIclista) {
-				CIclista c = (CIclista) r;
-				if (c.isEsElectrico()) {
+			if (r.esEficiente()) {
 					resultado.add(r);
 				}
 			}
-		}
 		return resultado;
 	}
 

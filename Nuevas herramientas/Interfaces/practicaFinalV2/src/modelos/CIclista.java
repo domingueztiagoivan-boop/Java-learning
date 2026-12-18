@@ -39,7 +39,7 @@ public class CIclista extends Repartidor {
 		return "CIclista [esElectrico=" + esElectrico + ", precioBaseEnvio=" + precioBaseEnvio + "]";
 	}
 	
-	
+	@Override
 	public BigDecimal calcularCosto(BigDecimal kmRecorridos) {
 		
 		BigDecimal extra;
@@ -53,4 +53,10 @@ public class CIclista extends Repartidor {
 		return (suma.setScale(2, RoundingMode.HALF_UP));
 	}
 	
+
+	@Override
+	public boolean esEficiente(){
+		return (this.esElectrico);
+	}
+
 }

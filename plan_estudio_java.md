@@ -787,8 +787,8 @@ ESTADO: BLOQUE 2 EN CURSO.
 - Aprendido: sintaxis de interface e implements, polimorfismo por el tipo
   padre.
 - Proyecto final suma: interfaz para el calculo que cambia segun el tipo.
-- Sigue: segunda interfaz para eficientes (sin instanceof), default/static,
-  programar contra la interfaz.
+- Segunda interfaz (esEficiente) HECHA: el reporte de eficientes ya no usa
+  instanceof. Sigue: default, static, programar contra la interfaz.
 
 ### Sesiones anteriores (resumen)
 - 13/11/2026: plan armado; 1.1 (equals/hashCode) y 1.2 (enums) completos.

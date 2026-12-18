@@ -33,10 +33,15 @@ public class Moto extends Repartidor {
 		return "Moto [costoFijoSeguro=" + costoFijoSeguro + ", precioPorKm=" + precioPorKm + "]";
 	}
 	
+	@Override
 	public BigDecimal calcularCosto(BigDecimal kmRecorridos) {
 		BigDecimal suma = kmRecorridos.multiply(this.precioPorKm);
 		BigDecimal total = this.costoFijoSeguro.add(suma);
 		return (total.setScale(2, RoundingMode.HALF_UP));
 	}
-
+	@Override
+	public boolean esEficiente(){
+		return (this.costoFijoSeguro.compareTo(new BigDecimal("700")) < 0 && this.precioPorKm.compareTo(new BigDecimal("100")) <= 0);
+		
+	}
 }

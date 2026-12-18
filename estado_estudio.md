@@ -48,6 +48,10 @@
   Salidas vistas: MOT222 25 km = 3800.00. Las últimas correcciones de Dron
   se dan por buenas por palabra del alumno (Claude no vio el código final ni
   la salida). Commit: pendiente de confirmar.
+- Segunda interfaz (eficientes), método esEficiente(): el reporte 5 usa un
+  solo if, sin instanceof, y da lo mismo que antes (CIC456 y MOT111).
+  CIclista devuelve esElectrico; Moto mira cargo fijo < 700 y precio por km
+  <= 100. costoFijoSeguro es un cargo fijo por envío, no un seguro.
 
 ## Checklist Fase 1
 - [x] 1.1 equals(Object) + hashCode en practicaFinalV2
@@ -417,6 +421,7 @@ Bloque 2, interfaces  [en curso]
   - Interfaz para el comportamiento que cambia según el tipo (cálculo de
     costos): la clase abstracta la implementa y cada hija escribe el método.
   - Llamar al método por el tipo padre (polimorfismo), sin instanceof.
+  - Una interfaz por capacidad (ej: esEficiente), cada clase con su criterio.
 
 Más adelante  [por aprender]
   - Streams y Optional en todos los reportes.
@@ -569,14 +574,13 @@ fase, `git tag fase1-cerrada` marca el commit exacto.
   el tiempo y el canon no.
 
 ## Siguiente paso concreto
-1. Confirmar el commit del 17/12.
-2. Pedir el método de repartidores eficientes de Sistema y reemplazar los
-   instanceof con una segunda interfaz de un solo método (el alumno decide
-   qué devuelve y qué datos recibe). Ver qué pasa con Dron.
-3. Resto del Bloque 2: métodos default y static, programar contra la
-   interfaz, explicar cuándo interfaz y cuándo clase abstracta.
-4. Después: Bloque 3 (Colecciones y ordenamiento).
-5. epicentro-fase2 se crea recién al terminar TODA la Fase 2.
+1. Confirmar el commit "Fase 2: interfaz para repartidores eficientes".
+2. Método default en la interfaz de eficientes: devuelve "Eficiente" o
+   "No eficiente" usando esEficiente(); probarlo desde Test1 con moto y
+   ciclista, y sobrescribirlo solo en Dron (predecir la salida antes).
+3. Métodos static, programar contra la interfaz, cuándo interfaz y cuándo
+   clase abstracta.
+4. Después: Bloque 3. epicentro-fase2 recién al terminar toda la Fase 2.
 
 ## Notas para Claude
 - No dar la solución directa: primero pistas. Pedir que explique con sus
