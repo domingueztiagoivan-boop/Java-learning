@@ -60,4 +60,9 @@ public class Dron extends Repartidor{
     public boolean esEficiente(){
         return (this.costoFijoSeguro.compareTo(new BigDecimal("700")) < 0 && this.precioPorKm.compareTo(new BigDecimal("100")) <= 0);
     }
+
+    @Override
+    public String etiqueta() {
+        return "Lo modifique para probar";
+    }
 }

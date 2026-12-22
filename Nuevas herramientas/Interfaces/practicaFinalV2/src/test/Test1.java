@@ -181,6 +181,32 @@ public class Test1 {
 		} catch (ExceptionSinRegistrar e) {
 			System.out.println("Exception capturada: " + e.getMessage());
 		}
+
+		System.out.println("\n15) Etiqueta eficiente? ---");
+		try{
+			Repartidor repartidor = sistema.traerRepartidor("MOT222");
+			Repartidor repartidor2 = sistema.traerRepartidor("CIC456");
+			Repartidor repartidor3 = sistema.traerRepartidor("DRN111");
+
+			System.out.println("Etiqueta del repartidor " + repartidor.getPatenteIdentificador() + ": " + repartidor.etiqueta());
+			System.out.println("Etiqueta del repartidor " + repartidor2.getPatenteIdentificador() + ": " + repartidor2.etiqueta());
+			System.out.println("Etiqueta del repartidor " + repartidor3.getPatenteIdentificador() + ": " + repartidor3.etiqueta());
+		} catch (ExceptionSinRegistrar e) {
+			System.out.println("Exception capturada: " + e.getMessage());
+		}
+
+		System.out.println("\n16) funcion static interfaz eficiente ---");
+
+		try{
+			List<Repartidor> repartidoresEficientes = EsEficiente.filtrarEficientes(sistema.getRepartidoresMap().values().stream().toList());
+			System.out.println("Repartidores eficientes:");
+			for (Repartidor r : repartidoresEficientes) {
+				System.out.println(r.getPatenteIdentificador());
+			}
+		} catch (Exception e) {
+			System.out.println("Exception capturada: " + e.getMessage());
+		}
+
 	}
 	/// MAPS NO ORIDENA LA LISTAS.
 }

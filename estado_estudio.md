@@ -1,6 +1,6 @@
 # ESTADO DE ESTUDIO JAVA (pegar al inicio de cada sesión nueva)
 
-Última actualización: 17/12/2026, fin de sesión 9 (Fase 2 empezada: Bloque 2 en curso)
+Última actualización: 18/12/2026, fin de sesión 10 (Fase 2 empezada: Bloque 2 en curso)
 
 ## Cómo se usa
 - Abrí una conversación nueva cada día y pegá este archivo completo.
@@ -52,6 +52,11 @@
   solo if, sin instanceof, y da lo mismo que antes (CIC456 y MOT111).
   CIclista devuelve esElectrico; Moto mira cargo fijo < 700 y precio por km
   <= 100. costoFijoSeguro es un cargo fijo por envío, no un seguro.
+- Método default etiqueta() en la interfaz (ternario sobre esEficiente()):
+  moto y ciclista lo heredan; Dron lo sobrescribe (por ahora con un texto de
+  prueba). Hecho y probado en Test1 (punto 15).
+- Método static filtrarEficientes(List<Repartidor>) en la interfaz EsEficiente,
+  llamado desde Test1 (punto 16): salen DRN111, CIC456 y MOT111.
 
 ## Checklist Fase 1
 - [x] 1.1 equals(Object) + hashCode en practicaFinalV2
@@ -422,6 +427,8 @@ Bloque 2, interfaces  [en curso]
     costos): la clase abstracta la implementa y cada hija escribe el método.
   - Llamar al método por el tipo padre (polimorfismo), sin instanceof.
   - Una interfaz por capacidad (ej: esEficiente), cada clase con su criterio.
+  - Métodos default (heredados, la clase puede sobrescribirlos) y static
+    (de la interfaz, se llaman con su nombre).
 
 Más adelante  [por aprender]
   - Streams y Optional en todos los reportes.
@@ -574,13 +581,16 @@ fase, `git tag fase1-cerrada` marca el commit exacto.
   el tiempo y el canon no.
 
 ## Siguiente paso concreto
-1. Confirmar el commit "Fase 2: interfaz para repartidores eficientes".
-2. Método default en la interfaz de eficientes: devuelve "Eficiente" o
-   "No eficiente" usando esEficiente(); probarlo desde Test1 con moto y
-   ciclista, y sobrescribirlo solo en Dron (predecir la salida antes).
-3. Métodos static, programar contra la interfaz, cuándo interfaz y cuándo
-   clase abstracta.
-4. Después: Bloque 3. epicentro-fase2 recién al terminar toda la Fase 2.
+1. Confirmar commits pendientes (eficientes, default, static).
+2. Pulir lo de la sesión 10: unificar la duplicación entre
+   Sistema.traerRepartidoresEficientes() y EsEficiente.filtrarEficientes
+   (que el de Sistema llame al static); sacar el catch (Exception) amplio
+   del punto 16; revisar qué devuelve getRepartidoresMap() (en la Fase 1
+   se devolvían copias). Dejar etiqueta() de Dron con texto real.
+3. Programar contra la interfaz: variable de tipo EsEficiente en Test1 y
+   ver qué métodos ofrece el IDE y cuáles no.
+4. Cerrar el bloque: cuándo interfaz y cuándo clase abstracta.
+5. Después: Bloque 3. epicentro-fase2 recién al terminar toda la Fase 2.
 
 ## Notas para Claude
 - No dar la solución directa: primero pistas. Pedir que explique con sus
@@ -724,3 +734,7 @@ fase, `git tag fase1-cerrada` marca el commit exacto.
   implementada en Repartidor y clase Dron nueva. Resolvió que la abstracta
   puede poner implements sin escribir el método. En Dron repitió descuidos de
   la Fase 1 (setScale, validaciones, setters públicos).
+- S10 (18/12/2026): terminó esEficiente, default y static. Armó solo
+  filtrarEficientes devolviendo lista. Confundió al principio la firma de
+  esEficiente (parámetros) y dónde va la lógica; lo resolvió. Sigue pasando
+  por alto detalles de pulido (duplicación, catch amplio, getters).

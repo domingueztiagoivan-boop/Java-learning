@@ -2,7 +2,7 @@
 
 Armado el 12/11/2026 a partir de la revisión de tus 20 proyectos de
 Orientación a Objetos 1 (unas 7.700 líneas de código).
-Última actualización: 17/12/2026 (Fase 2, Bloque 2 en curso).
+Última actualización: 18/12/2026 (Fase 2, Bloque 2 casi cerrado).
 
 Este archivo es texto plano (Markdown). Lo podés abrir con cualquier editor,
 leer en la terminal con `less plan_estudio_java.md`, o abrirlo en VS Code y
@@ -788,7 +788,10 @@ ESTADO: BLOQUE 2 EN CURSO.
   padre.
 - Proyecto final suma: interfaz para el calculo que cambia segun el tipo.
 - Segunda interfaz (esEficiente) HECHA: el reporte de eficientes ya no usa
-  instanceof. Sigue: default, static, programar contra la interfaz.
+  instanceof.
+- Sesion 18/12/2026: default (etiqueta) y static (filtrarEficientes) HECHOS.
+  Sigue: programar contra la interfaz, interfaz vs clase abstracta, pulir
+  duplicacion y getters.
 
 ### Sesiones anteriores (resumen)
 - 13/11/2026: plan armado; 1.1 (equals/hashCode) y 1.2 (enums) completos.
