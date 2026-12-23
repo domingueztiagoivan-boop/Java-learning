@@ -151,14 +151,9 @@ public class Sistema {
 
 	public List<Repartidor> traerRepartidoresEficientes(){
 		
-		List<Repartidor> resultado = new ArrayList<Repartidor>();
+		List<Repartidor> resultado = repartidoresMap.values().stream().toList();
 		
-		for (Repartidor r: repartidoresMap.values()) {
-			if (r.esEficiente()) {
-					resultado.add(r);
-				}
-			}
-		return resultado;
+		return EsEficiente.filtrarEficientes(resultado);
 	}
 
 
